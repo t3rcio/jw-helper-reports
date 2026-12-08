@@ -66,8 +66,7 @@ class RelatorioCreate(BaseModel):
         canonical = MODALIDADES_MAP.get(v.strip().lower())
         if not canonical:
             raise ValueError(
-                "Modalidade inválida. Use: Publicador, Pioneiro Auxiliar, Pioneiro Regular, "
-                "Pioneiro Especial ou Missionário em Campo."
+                "Modalidade inválida. Use: Publicador, Pioneiro Auxiliar ou Pioneiro Regular."
             )
         return canonical
 

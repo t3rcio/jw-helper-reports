@@ -33,25 +33,18 @@ MODALIDADES: tuple[str, ...] = (
     "Publicador",
     "Pioneiro Auxiliar",
     "Pioneiro Regular",
-    "Pioneiro Especial",
-    "Missionário em Campo",
 )
 
 MODALIDADES_MAP: dict[str, str] = {
     "publicador": "Publicador",
     "pioneiro auxiliar": "Pioneiro Auxiliar",
     "pioneiro regular": "Pioneiro Regular",
-    "pioneiro especial": "Pioneiro Especial",
-    "missionario em campo": "Missionário em Campo",
-    "missionário em campo": "Missionário em Campo",
 }
 
 MODALIDADES_COM_HORAS: frozenset[str] = frozenset(
     {
         "Pioneiro Auxiliar",
         "Pioneiro Regular",
-        "Pioneiro Especial",
-        "Missionário em Campo",
     }
 )
 
