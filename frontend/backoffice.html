@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1B3B5F" />
+  <title>Backoffice — Relatórios de Campo</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Tela de Login -->
+  <div id="login-view">
+    <header class="app-header">
+      <h1>Área Administrativa (Backoffice)</h1>
+      <p>Acesso restrito aos administradores</p>
+    </header>
+    <main class="container">
+      <div id="login-alert" class="alert alert-error hidden" role="alert"></div>
+      <section class="card">
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-username">Usuário</label>
+            <input type="text" id="login-username" class="form-control" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Senha</label>
+            <input type="password" id="login-password" class="form-control" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="login-btn" class="btn btn-navy btn-block">Entrar</button>
+        </form>
+      </section>
+      <footer class="app-footer">
+        <a href="/">← Voltar ao formulário público</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Painel Administrativo -->
+  <div id="dashboard-view" class="hidden">
+    <header class="topbar">
+      <h1>JWHelper — Backoffice</h1>
+      <div class="topbar-actions">
+        <span id="admin-badge" style="font-size:0.95rem;"></span>
+        <a href="/" class="btn btn-outline btn-sm">Formulário Público</a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sair</button>
+      </div>
+    </header>
+
+    <main class="container container-wide">
+      <div id="dash-alert" class="alert hidden" role="alert"></div>
+
+      <!-- 1. Relatório Consolidado (PDF + E-mail) -->
+      <section class="section-card">
+        <h2>Relatório Mensal Consolidado</h2>
+        <div class="filters-grid">
+          <div>
+            <label class="form-label" for="report-mes" style="font-size:0.95rem;">Mês</label>
+            <select id="report-mes" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="report-ano" style="font-size:0.95rem;">Ano</label>
+            <select id="report-ano" class="form-control"></select>
+          </div>
+          <div class="toolbar-row">
+            <button type="button" id="refresh-summary-btn" class="btn btn-outline btn-sm">Atualizar Resumo</button>
+            <button type="button" id="download-pdf-btn" class="btn btn-navy btn-sm">Baixar PDF Consolidado</button>
+            <button type="button" id="send-email-btn" class="btn btn-primary btn-sm">Enviar por E-mail Agora</button>
+          </div>
+        </div>
+
+        <div id="summary-stats" class="stats-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Seção (Perfil)</th>
+                <th>Usuários</th>
+                <th>Saíram no campo</th>
+                <th>Total de Horas</th>
+                <th>Total de Estudos</th>
+              </tr>
+            </thead>
+            <tbody id="summary-sections-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Grid Paginado de Registros -->
+      <section class="section-card">
+        <h2>Registros Enviados</h2>
+        <form id="filter-form" class="filters-grid">
+          <div>
+            <label class="form-label" for="filter-nome" style="font-size:0.95rem;">Buscar por nome</label>
+            <input type="text" id="filter-nome" class="form-control" placeholder="Nome ou sobrenome..." />
+          </div>
+          <div>
+            <label class="form-label" for="filter-mes" style="font-size:0.95rem;">Mês</label>
+            <select id="filter-mes" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="filter-ano" style="font-size:0.95rem;">Ano</label>
+            <select id="filter-ano" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="filter-modalidade" style="font-size:0.95rem;">Perfil</label>
+            <select id="filter-modalidade" class="form-control"></select>
+          </div>
+          <div class="toolbar-row">
+            <button type="submit" class="btn btn-navy btn-sm">Filtrar</button>
+            <button type="button" id="clear-filters-btn" class="btn btn-outline btn-sm">Limpar</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Mês / Ano</th>
+                <th>Perfil</th>
+                <th>Saiu no campo</th>
+                <th>Horas</th>
+                <th>Estudos</th>
+                <th>Observações</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="relatorios-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="pagination-info" style="font-size:0.95rem;color:#475569;"></span>
+          <div class="toolbar-row">
+            <button type="button" id="prev-page-btn" class="btn btn-outline btn-sm">Anterior</button>
+            <button type="button" id="next-page-btn" class="btn btn-outline btn-sm">Próxima</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Administradores -->
+      <section class="section-card">
+        <h2>Administradores (Acesso e Recebimento de E-mails)</h2>
+        <form id="admin-create-form" class="filters-grid" style="margin-bottom:18px;">
+          <div>
+            <label class="form-label" for="new-admin-nome" style="font-size:0.9rem;">Nome</label>
+            <input type="text" id="new-admin-nome" class="form-control" required />
+          </div>
+          <div>
+            <label class="form-label" for="new-admin-username" style="font-size:0.9rem;">Usuário</label>
+            <input type="text" id="new-admin-username" class="form-control" required />
+          </div>
+          <div>
+            <label class="form-label" for="new-admin-email" style="font-size:0.9rem;">E-mail</label>
+            <input type="email" id="new-admin-email" class="form-control" required />
+          </div>
+          <div>
+            <label class="form-label" for="new-admin-password" style="font-size:0.9rem;">Senha (mín. 6)</label>
+            <input type="password" id="new-admin-password" class="form-control" minlength="6" required />
+          </div>
+          <div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.92rem;font-weight:600;margin-bottom:8px;">
+              <input type="checkbox" id="new-admin-receive" checked />
+              Receber relatórios
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm">Adicionar Admin</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Usuário</th>
+                <th>E-mail</th>
+                <th>Recebe E-mails</th>
+                <th>Ativo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admins-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Histórico de Envios -->
+      <section class="section-card">
+        <h2>Histórico de Envios por E-mail (Agendado nos dias 18–19 e Manuais)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Referência</th>
+                <th>Tipo</th>
+                <th>Destinatários</th>
+                <th>Status</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="email-logs-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Edição de Relatório -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 style="margin-top:0;color:var(--primary);">Editar Registro</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label class="form-label" for="edit-nome" style="font-size:1rem;">Nome</label>
+          <input type="text" id="edit-nome" class="form-control" required />
+        </div>
+        <div class="row-2 form-group">
+          <div>
+            <label class="form-label" for="edit-mes" style="font-size:1rem;">Mês</label>
+            <select id="edit-mes" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="edit-ano" style="font-size:1rem;">Ano</label>
+            <select id="edit-ano" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-modalidade" style="font-size:1rem;">Perfil</label>
+          <select id="edit-modalidade" class="form-control"></select>
+        </div>
+        <div class="row-2 form-group">
+          <div>
+            <label class="form-label" for="edit-horas" style="font-size:1rem;">Horas (HH:MM)</label>
+            <input type="text" id="edit-horas" class="form-control" placeholder="00:00" />
+          </div>
+          <div>
+            <label class="form-label" for="edit-estudos" style="font-size:1rem;">Estudos</label>
+            <input type="number" id="edit-estudos" class="form-control" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;">
+            <input type="checkbox" id="edit-saiu" />
+            Saiu no campo (participou no ministério)
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-observacoes" style="font-size:1rem;">Observações</label>
+          <textarea id="edit-observacoes" class="form-control"></textarea>
+        </div>
+        <div class="toolbar-row" style="justify-content:flex-end;">
+          <button type="button" id="edit-cancel-btn" class="btn btn-outline btn-sm">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/backoffice.js"></script>
+</body>
+</html>

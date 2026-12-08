@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1B3B5F" />
+  <meta name="description" content="Formulário simples e acessível para envio do relatório mensal de serviço de campo." />
+  <title>Relatório de Serviço de Campo</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Relatório de Serviço de Campo</h1>
+    <p>Simples, rápido e fácil de preencher</p>
+  </header>
+
+  <main class="container">
+    <div id="form-alert" class="alert alert-error hidden" role="alert"></div>
+
+    <section id="report-card" class="card">
+      <form id="relatorio-form" novalidate>
+        <!-- 1. Nome completo -->
+        <div class="form-group">
+          <label class="form-label" for="nome">
+            1. Seu nome e sobrenome <span class="required-badge">*</span>
+          </label>
+          <span class="form-help">
+            Escreva seu primeiro nome e pelo menos um sobrenome (ex.: Maria da Silva).
+          </span>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            class="form-control"
+            placeholder="Ex.: João Pereira"
+            autocomplete="name"
+            required
+          />
+          <div id="nome-error" class="field-error hidden"></div>
+        </div>
+
+        <!-- 2. Mês e Ano -->
+        <div class="form-group">
+          <label class="form-label" for="mes">
+            2. Mês da atividade <span class="required-badge">*</span>
+          </label>
+          <span class="form-help">
+            Já deixamos o mês atual selecionado. Se precisar enviar de um mês anterior, basta escolher abaixo.
+          </span>
+          <div class="row-2">
+            <div>
+              <select id="mes" name="mes" class="form-control" required aria-label="Mês da atividade"></select>
+            </div>
+            <div>
+              <select id="ano" name="ano" class="form-control" required aria-label="Ano da atividade"></select>
+            </div>
+          </div>
+          <div id="mes-error" class="field-error hidden"></div>
+        </div>
+
+        <!-- 3. Saiu no campo -->
+        <div class="form-group">
+          <span class="form-label">3. Você participou do ministério neste mês?</span>
+          <span class="form-help">
+            Marque se você saiu no campo ou participou em alguma modalidade do serviço.
+          </span>
+          <div class="choice-grid">
+            <label class="choice-option">
+              <input type="radio" name="saiu_no_campo" value="true" />
+              <span class="choice-card">✅ Sim, participei</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="saiu_no_campo" value="false" checked />
+              <span class="choice-card">⭕ Não participei</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Modalidade / Perfil -->
+        <div class="form-group">
+          <span class="form-label">4. Qual é o seu perfil (modalidade)?</span>
+          <span class="form-help">
+            Apenas pioneiros e missionários precisam informar a quantidade de horas.
+          </span>
+          <div class="profile-list">
+            <label class="profile-option">
+              <input type="radio" name="modalidade" value="Publicador" checked />
+              <span class="profile-card">
+                <span>Publicador</span>
+                <small>Sem horas</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="modalidade" value="Pioneiro Auxiliar" />
+              <span class="profile-card">
+                <span>Pioneiro Auxiliar</span>
+                <small>Informa horas</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="modalidade" value="Pioneiro Regular" />
+              <span class="profile-card">
+                <span>Pioneiro Regular</span>
+                <small>Informa horas</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="modalidade" value="Pioneiro Especial" />
+              <span class="profile-card">
+                <span>Pioneiro Especial</span>
+                <small>Informa horas</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="modalidade" value="Missionário em Campo" />
+              <span class="profile-card">
+                <span>Missionário em Campo</span>
+                <small>Informa horas</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. Horas (exibido somente para pioneiros/missionários) -->
+        <div id="horas-group" class="form-group hours-box hidden">
+          <span class="form-label">5. Quantas horas você trabalhou neste mês?</span>
+          <span class="form-help">
+            Pode deixar 0 se não tiver horas a relatar.
+          </span>
+          <div class="hours-inputs">
+            <div class="hours-unit">
+              <label for="horas-h">Horas</label>
+              <input
+                type="number"
+                id="horas-h"
+                class="form-control"
+                inputmode="numeric"
+                min="0"
+                max="999"
+                value="0"
+              />
+            </div>
+            <div class="hours-unit">
+              <label for="horas-m">Minutos</label>
+              <input
+                type="number"
+                id="horas-m"
+                class="form-control"
+                inputmode="numeric"
+                min="0"
+                max="59"
+                value="0"
+              />
+            </div>
+          </div>
+          <div id="horas-error" class="field-error hidden"></div>
+        </div>
+
+        <!-- 6. Estudos bíblicos -->
+        <div class="form-group">
+          <label class="form-label" for="estudos">
+            Quantos estudos bíblicos você dirigiu?
+          </label>
+          <span class="form-help">
+            Se não dirigiu nenhum estudo no mês, deixe em 0.
+          </span>
+          <div class="stepper">
+            <button type="button" id="estudos-dec" class="stepper-btn" aria-label="Diminuir estudos">−</button>
+            <input
+              type="number"
+              id="estudos"
+              name="estudos"
+              class="form-control"
+              inputmode="numeric"
+              min="0"
+              max="999"
+              value="0"
+            />
+            <button type="button" id="estudos-inc" class="stepper-btn" aria-label="Aumentar estudos">+</button>
+          </div>
+        </div>
+
+        <!-- 7. Observações -->
+        <div class="form-group">
+          <label class="form-label" for="observacoes">Observações (opcional)</label>
+          <span class="form-help">
+            Escreva aqui apenas se houver alguma informação adicional importante.
+          </span>
+          <textarea
+            id="observacoes"
+            name="observacoes"
+            class="form-control"
+            placeholder="Ex.: Férias no início do mês..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+          Enviar Relatório
+        </button>
+      </form>
+    </section>
+
+    <!-- Tela de confirmação acolhedora -->
+    <section id="gratitude-card" class="card gratitude-card hidden" aria-live="polite">
+      <div class="gratitude-emoji" id="gratitude-emoji">🙏💛</div>
+      <h2 class="gratitude-title">Relatório enviado com sucesso!</h2>
+      <p class="gratitude-text" id="gratitude-message"></p>
+      <div class="summary-box" id="gratitude-summary"></div>
+      <button type="button" id="new-report-btn" class="btn btn-navy btn-block">
+        Enviar outro relatório
+      </button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <a href="/backoffice.html">Área Administrativa (Backoffice)</a>
+  </footer>
+
+  <script src="/js/form.js"></script>
+</body>
+</html>
