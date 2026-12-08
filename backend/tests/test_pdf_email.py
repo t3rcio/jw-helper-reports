@@ -62,3 +62,11 @@ def test_send_consolidated_email_attaches_pdf(client, admin_headers):
     assert len(attachments) == 1
     assert attachments[0].get_content_type() == "application/pdf"
     assert attachments[0].get_payload(decode=True).startswith(b"%PDF")
+
+
+def test_pdf_sections_have_distinct_sober_colors():
+    from app.constants import MODALIDADES
+    from app.services.pdf_service import SECTION_THEMES
+
+    headers = [SECTION_THEMES[m].header_bg for m in MODALIDADES]
+    assert len(headers) == len(set(headers))
