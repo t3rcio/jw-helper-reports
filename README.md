@@ -82,6 +82,19 @@ pip install -r requirements.txt
 pytest
 ```
 
+## Deploy automático (GitHub Actions)
+
+O workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) executa os testes do backend e faz deploy automático via SSH para `/root/apps/jw-helper-reports` em `projetostk.vps-kinghost.net` a cada push nas branches `main` ou `master`.
+
+Configure em **Settings → Secrets and variables → Actions** no GitHub:
+
+- `VPS_SSH_KEY` *(obrigatório)*: chave privada SSH com acesso ao usuário no servidor (cuja chave pública esteja em `/root/.ssh/authorized_keys`).
+- `VPS_HOST` *(opcional, padrão `projetostk.vps-kinghost.net`)*: endereço do servidor.
+- `VPS_USER` *(opcional, padrão `root`)*: usuário SSH.
+- `VPS_PORT` *(opcional, padrão `22`)*: porta SSH.
+
+Na primeira execução, o workflow cria `/root/apps`, clona o repositório em `/root/apps/jw-helper-reports`, cria `.env` a partir de `.env.example` (caso ainda não exista) e sobe os containers com `docker compose up -d --build`.
+
 ## Submetendo ao GitHub
 
 ```bash
