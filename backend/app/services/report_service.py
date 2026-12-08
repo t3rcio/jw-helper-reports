@@ -14,8 +14,6 @@ SECTION_LABELS: dict[str, str] = {
     "Publicador": "Publicadores",
     "Pioneiro Auxiliar": "Pioneiros Auxiliares",
     "Pioneiro Regular": "Pioneiros Regulares",
-    "Pioneiro Especial": "Pioneiros Especiais",
-    "Missionário em Campo": "Missionários em Campo",
 }
 
 

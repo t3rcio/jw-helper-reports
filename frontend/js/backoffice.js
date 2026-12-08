@@ -8,9 +8,7 @@
   const MODALIDADES = [
     "Publicador",
     "Pioneiro Auxiliar",
-    "Pioneiro Regular",
-    "Pioneiro Especial",
-    "Missionário em Campo"
+    "Pioneiro Regular"
   ];
   const TOKEN_KEY = "jwhelper_admin_token";
 
