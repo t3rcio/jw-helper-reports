@@ -84,3 +84,16 @@ def test_submit_rejects_invalid_month(client):
         },
     )
     assert res.status_code == 422
+
+
+def test_submit_rejects_removed_profiles(client):
+    for mod in ("Pioneiro Especial", "Missionário em Campo"):
+        res = client.post(
+            "/api/relatorios",
+            json={
+                "nome": "Carlos Alberto",
+                "mes": "Maio",
+                "modalidade": mod,
+            },
+        )
+        assert res.status_code == 422

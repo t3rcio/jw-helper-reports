@@ -7,7 +7,7 @@ def test_consolidated_summary_and_pdf_generation(client, admin_headers):
         {"nome": "Pedro Lima", "mes": "Março", "ano": "2026", "saiu_no_campo": False, "estudos": 0, "modalidade": "Publicador"},
         {"nome": "Lúcia Santos", "mes": "Março", "ano": "2026", "saiu_no_campo": True, "estudos": 3, "modalidade": "Pioneiro Auxiliar", "horas": "15:45"},
         {"nome": "Marcos Alves", "mes": "Março", "ano": "2026", "saiu_no_campo": True, "estudos": 5, "modalidade": "Pioneiro Regular", "horas": "50:30"},
-        {"nome": "Raquel Nunes", "mes": "Março", "ano": "2026", "saiu_no_campo": True, "estudos": 6, "modalidade": "Missionário em Campo", "horas": "100:00"},
+        {"nome": "Raquel Nunes", "mes": "Março", "ano": "2026", "saiu_no_campo": True, "estudos": 6, "modalidade": "Pioneiro Regular", "horas": "60:00"},
     ]
     for s in samples:
         assert client.post("/api/relatorios", json=s).status_code == 201
@@ -18,7 +18,7 @@ def test_consolidated_summary_and_pdf_generation(client, admin_headers):
     assert summary["total_geral_usuarios"] == 5
     assert summary["total_geral_saiu_no_campo"] == 4
     assert summary["total_geral_estudos"] == 16
-    assert summary["total_geral_horas"] == "166:15"
+    assert summary["total_geral_horas"] == "126:15"
 
     pdf_res = client.get("/api/admin/reports/pdf?mes=Março&ano=2026", headers=admin_headers)
     assert pdf_res.status_code == 200

@@ -8,7 +8,7 @@ Aplicação web progressiva (**PWA em JavaScript Vanilla**) integrada a uma API 
   - Tipografia ampla, alto contraste, botões grandes e linguagem simples.
   - Seleção automática do mês e ano pelo `Date` do navegador, com opção de escolher meses anteriores.
   - Validação obrigatória de **nome e sobrenome** (evita homônimos).
-  - Seleção de modalidade/perfil (`Publicador`, `Pioneiro Auxiliar`, `Pioneiro Regular`, `Pioneiro Especial`, `Missionário em Campo`) — campo de horas exibido apenas para perfis que relatam horas.
+  - Seleção de modalidade/perfil (`Publicador`, `Pioneiro Auxiliar`, `Pioneiro Regular`) — campo de horas exibido apenas para perfis que relatam horas.
   - Controles fáceis (`−` / `+`) para quantidade de estudos bíblicos.
   - Tela acolhedora de confirmação com emoji de gratidão após o envio.
   - Service Worker (`sw.js`) e `manifest.json` para instalação e carregamento ágil em 3G/4G.
@@ -16,7 +16,7 @@ Aplicação web progressiva (**PWA em JavaScript Vanilla**) integrada a uma API 
   - Banco de dados `relatorios` com tabela `relatorios` contendo `nome`, `mes`, `ano`, `saiu_no_campo`, `horas`, `estudos`, `modalidade`, `observacoes` e `created_at`.
   - Agendador automático (`APScheduler`) configurado para enviar o relatório consolidado por e-mail todo mês nos **dias 18 e 19** (com PDF em anexo).
 - **Relatório Consolidado em PDF**:
-  - Dividido por seções de perfil (`Publicadores`, `Pioneiros Auxiliares`, `Pioneiros Regulares`, `Pioneiros Especiais`, `Missionários em Campo`).
+  - Dividido por seções de perfil (`Publicadores`, `Pioneiros Auxiliares`, `Pioneiros Regulares`).
   - Somatórios por seção (quantidade de usuários, saíram no campo, total de horas e total de estudos) e resumo geral.
 - **Backoffice Administrativo (`/backoffice`)**:
   - Área restrita autenticada por usuário e senha (JWT).

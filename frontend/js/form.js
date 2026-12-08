@@ -8,9 +8,7 @@
 
   const MODALIDADES_COM_HORAS = new Set([
     "Pioneiro Auxiliar",
-    "Pioneiro Regular",
-    "Pioneiro Especial",
-    "Missionário em Campo"
+    "Pioneiro Regular"
   ]);
 
   const GRATITUDE_OPTIONS = [
