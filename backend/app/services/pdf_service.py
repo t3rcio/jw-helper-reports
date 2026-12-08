@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from datetime import datetime
 from io import BytesIO
 import os
@@ -13,6 +14,57 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 from app.config import get_settings
 from app.services.report_service import ConsolidatedReportData, SectionSummary
+
+
+@dataclass(frozen=True)
+class SectionTheme:
+    """Paleta sóbria aplicada a uma seção do relatório PDF."""
+
+    header_bg: str
+    zebra_bg: str
+    total_bg: str
+    grid: str
+
+
+SECTION_THEMES: dict[str, SectionTheme] = {
+    "Publicador": SectionTheme(
+        header_bg="#1E3A5F",  # Azul marinho sóbrio
+        zebra_bg="#F4F7FA",
+        total_bg="#DCE6F2",
+        grid="#B8C7D9",
+    ),
+    "Pioneiro Auxiliar": SectionTheme(
+        header_bg="#1F4E46",  # Verde petróleo sóbrio
+        zebra_bg="#F2F7F6",
+        total_bg="#D7E8E4",
+        grid="#B3CEC8",
+    ),
+    "Pioneiro Regular": SectionTheme(
+        header_bg="#5B2C45",  # Borgonha sóbrio
+        zebra_bg="#F9F4F6",
+        total_bg="#EADCE3",
+        grid="#CFB8C4",
+    ),
+    "Pioneiro Especial": SectionTheme(
+        header_bg="#6B4423",  # Bronze escuro sóbrio
+        zebra_bg="#FAF6F2",
+        total_bg="#EDE1D5",
+        grid="#D4C0AE",
+    ),
+    "Missionário em Campo": SectionTheme(
+        header_bg="#3A3D6B",  # Índigo ardósia sóbrio
+        zebra_bg="#F4F5FA",
+        total_bg="#DFE1F0",
+        grid="#BDC0D9",
+    ),
+}
+
+DEFAULT_THEME = SectionTheme(
+    header_bg="#334155",
+    zebra_bg="#F8FAFC",
+    total_bg="#E2E8F0",
+    grid="#CBD5E1",
+)
 
 
 def _register_fonts() -> tuple[str, str]:
@@ -46,13 +98,14 @@ def _build_section_table(
     body_style: ParagraphStyle,
 ) -> list:
     elements: list = []
+    theme = SECTION_THEMES.get(section.modalidade, DEFAULT_THEME)
 
     section_header_style = ParagraphStyle(
-        "SectionTitle",
+        f"SectionTitle_{section.modalidade}",
         fontName=font_bold,
         fontSize=12,
         leading=16,
-        textColor=colors.HexColor("#1B3B5F"),
+        textColor=colors.HexColor(theme.header_bg),
         spaceBefore=10,
         spaceAfter=4,
     )
@@ -122,18 +175,19 @@ def _build_section_table(
     style_cmds = [
         ("FONTNAME", (0, 0), (-1, 0), font_bold),
         ("FONTSIZE", (0, 0), (-1, 0), 9.5),
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1B3B5F")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(theme.header_bg)),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("ALIGN", (1, 0), (-1, -1), "CENTER"),
         ("ALIGN", (0, 0), (0, -1), "LEFT"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("FONTNAME", (0, 1), (-1, -2), font_regular),
         ("FONTSIZE", (0, 1), (-1, -2), 9),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#F8FAFC")]),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor(theme.zebra_bg)]),
         ("FONTNAME", (0, -1), (-1, -1), font_bold),
         ("FONTSIZE", (0, -1), (-1, -1), 9.5),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#E2E8F0")),
-        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+        ("TEXTCOLOR", (0, -1), (-1, -1), colors.HexColor("#0F172A")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor(theme.total_bg)),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor(theme.grid)),
         ("TOPPADDING", (0, 0), (-1, -1), 5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
